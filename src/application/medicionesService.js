@@ -2,6 +2,9 @@ const medicionesRepository = require("../persistence/medicionesRepository");
 const vehiculoRepository = require("../persistence/vehiculoRepository");
 const nodeRedClient = require("../persistence/nodeRedClient");
 const vehiculoService = require("./vehiculoService");
+const {evaluarMedicion} = require("../domain/rules")
+const {rangoValido} = require("../domain/rules")
+const {medicionPerteneceVehiculo} = require("../domain/rules")
 
 // Consultar la última medición
 async function obtenerMedicionActual(usuario, id_vehiculo) {
@@ -12,7 +15,7 @@ async function obtenerMedicionActual(usuario, id_vehiculo) {
         id_vehiculo
     );
 
-    if (!medicion) {
+    if(!evaluarMedicion(medicion)){
         const error = new Error("No existen mediciones para este vehículo");
         error.status = 404;
         throw error;
@@ -26,13 +29,7 @@ async function obtenerHistorial(usuario, id_vehiculo, inicio, fin) {
 
     await vehiculoService.verificarAcceso(usuario, id_vehiculo);
 
-    if (
-        !inicio ||
-        !fin ||
-        isNaN(Date.parse(inicio)) ||
-        isNaN(Date.parse(fin)) ||
-        new Date(inicio) > new Date(fin)
-    ) {
+    if (!rangoValido(inicio, fin)){
         const error = new Error("Rango de fechas inválido");
         error.status = 400;
         throw error;
@@ -57,7 +54,7 @@ async function sincronizarMediciones() {
                 vehiculo.id_vehiculo
             );
 
-            if (medicion.vehiculo_id !== vehiculo.id_vehiculo) {
+            if (!medicionPerteneceVehiculo(medicion, vehiculo)) {
                 throw new Error("Identificador de vehículo incorrecto");
             }
 

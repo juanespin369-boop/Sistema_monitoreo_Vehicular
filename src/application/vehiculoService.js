@@ -1,12 +1,14 @@
 const vehiculoRepository = require("../persistence/vehiculoRepository");
+const { administrador, cliente, puedeAccederVehiculo } = require("../domain/rules");
 
 async function listarVehiculos(usuario) {
 
-    if (usuario.rol === "administrador") {
+    if (administrador(usuario)) {
         return await vehiculoRepository.listarVehiculos();
     }
 
-    if (usuario.rol === "cliente") {
+    if (cliente(usuario)) {
+
         const vehiculo = await vehiculoRepository.buscarPorUsuario(
             usuario.id_usuario
         );
@@ -29,14 +31,7 @@ async function verificarAcceso(usuario, id_vehiculo) {
         throw error;
     }
 
-    if (usuario.rol === "administrador") {
-        return vehiculo;
-    }
-
-    if (
-        usuario.rol === "cliente" &&
-        usuario.id_usuario === vehiculo.id_usuario
-    ) {
+    if (puedeAccederVehiculo(usuario, vehiculo)) {
         return vehiculo;
     }
 
