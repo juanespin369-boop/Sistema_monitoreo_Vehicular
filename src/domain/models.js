@@ -31,7 +31,7 @@ class Medicion{
         nivel_gasolina, 
         fecha_medicion
     ){
-        this.id_usuario = id_usuario;
+        this.id_medicion = id_medicion;
         this.id_vehiculo = id_vehiculo;
         this.temperatura_motor = temperatura_motor;
         this.presion_delantera_izquierda = presion_delantera_izquierda;
