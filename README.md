@@ -458,11 +458,7 @@ Actividades pendientes de validación final:
 
 https://github.com/juanespin369-boop/Sistema_monitoreo_Vehicular
 
-## 20. Información académica
-
-- Universidad: Pontificia Universidad Católica del Ecuador.
 - Carrera: Software.
 - Asignatura: Arquitectura de Software.
-- Actividad: Criterio 2 del RdA 1.
-- Proyecto: Sistema Inteligente de Monitoreo Vehicular.
-- Versión: 1.0.0.
+- Proyecto: Sistema de Monitoreo Vehicular.
+- Versión: 1.0.1.
