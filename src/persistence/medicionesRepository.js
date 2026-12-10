@@ -1,3 +1,4 @@
+const { Medicion } = require("../domain/models");
 const pool = require("./database");
 
 async function guardarMedicion(medicion) {
@@ -31,7 +32,25 @@ async function guardarMedicion(medicion) {
         ]
     );
 
-    return resultado.rows[0] || null;
+    const fila_medicion =resultado.rows[0];
+
+    if(!fila_medicion){
+        return null
+    }
+
+    return new Medicion(
+        fila_medicion.id_medicion,
+        fila_medicion.id_vehiculo,
+        fila_medicion.temperatura_motor,
+        fila_medicion.presion_delantera_izquierda,
+        fila_medicion.presion_delantera_derecha,
+        fila_medicion.presion_trasera_izquierda,
+        fila_medicion.presion_trasera_derecha,
+        fila_medicion.voltaje_bateria,
+        fila_medicion.nivel_combustible,
+        fila_medicion.fila_medicion
+
+    )
 }
 
 async function obtenerUltimaMedicion(id_vehiculo) {
@@ -45,7 +64,25 @@ async function obtenerUltimaMedicion(id_vehiculo) {
         [id_vehiculo]
     );
 
-    return resultado.rows[0] || null;
+    const fila_medicion = resultado.rows[0];
+
+    if(!fila_medicion){
+        return null
+    }
+
+    return new Medicion(
+        fila_medicion.id_medicion,
+        fila_medicion.id_vehiculo,
+        fila_medicion.temperatura_motor,
+        fila_medicion.presion_delantera_izquierda,
+        fila_medicion.presion_delantera_derecha,
+        fila_medicion.presion_trasera_izquierda,
+        fila_medicion.presion_trasera_derecha,
+        fila_medicion.voltaje_bateria,
+        fila_medicion.nivel_combustible,
+        fila_medicion.fila_medicion
+
+    )
 }
 
 async function obtenerHistorial(id_vehiculo, inicio, fin) {
@@ -59,7 +96,19 @@ async function obtenerHistorial(id_vehiculo, inicio, fin) {
         [id_vehiculo, inicio, fin]
     );
 
-    return resultado.rows;
+    return resultado.rows.map(fila => new Medicion(
+        fila.id_medicion,
+        fila.id_vehiculo,
+        fila.temperatura_motor,
+        fila.presion_delantera_izquierda,
+        fila.presion_delantera_derecha,
+        fila.presion_trasera_izquierda,
+        fila.presion_trasera_derecha,
+        fila.voltaje_bateria,
+        fila.nivel_combustible,
+        fila.fila_medicion
+    ));
+
 }
 
 module.exports = {

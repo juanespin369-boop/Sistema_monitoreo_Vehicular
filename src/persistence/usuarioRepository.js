@@ -1,3 +1,4 @@
+const { Vehiculo } = require("../domain/models");
 const pool = require("./database");
 
 async function buscarPorCorreo(correo) {
@@ -21,7 +22,19 @@ async function buscarPorId(id_usuario) {
         [id_usuario]
     );
 
-    return resultado.rows[0] || null;
+    const usuario_fila = resultado.rows[0];
+
+    if(!usuario_fila){
+        return null
+    }
+
+    return new Vehiculo(
+        usuario_fila.id_usuario,
+        usuario_fila.nombre,
+        usuario_fila.correo,
+        usuario_fila.rol
+    )
+
 }
 
 module.exports = {

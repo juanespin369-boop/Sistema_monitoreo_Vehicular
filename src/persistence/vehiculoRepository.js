@@ -1,3 +1,4 @@
+const { Vehiculo } = require("../domain/models");
 const pool = require("./database");
 
 async function listarVehiculos() {
@@ -8,7 +9,13 @@ async function listarVehiculos() {
          ORDER BY id_vehiculo`
     );
 
-    return resultado.rows;
+    return resultado.rows.map(fila => new Vehiculo(
+        fila.id_usuario,
+        fila.id_vehiculo,
+        fila.marca,
+        fila.modelo,
+        fila.placa
+    ))
 }
 
 async function buscarPorId(id_vehiculo) {
@@ -20,7 +27,19 @@ async function buscarPorId(id_vehiculo) {
         [id_vehiculo]
     );
 
-    return resultado.rows[0] || null;
+    const fila_vehiculo = resultado.rows[0];
+
+    if(!fila_vehiculo){
+       return null 
+    }
+
+    return new Vehiculo(
+        fila_vehiculo.id_usuario,
+        fila_vehiculo.id_vehiculo,
+        fila_vehiculo.marca,
+        fila_vehiculo.modelo,
+        fila_vehiculo.placa
+    )
 }
 
 async function buscarPorUsuario(id_usuario) {
@@ -32,7 +51,22 @@ async function buscarPorUsuario(id_usuario) {
         [id_usuario]
     );
 
-    return resultado.rows[0] || null;
+    const fila_vehiculo = resultado.rows[0];
+
+    if(!fila_vehiculo){
+       return null 
+    }
+
+    return new Vehiculo(
+        fila_vehiculo.id_usuario,
+        fila_vehiculo.id_vehiculo,
+        fila_vehiculo.marca,
+        fila_vehiculo.modelo,
+        fila_vehiculo.placa
+    )
+
+
+
 }
 
 module.exports = {
