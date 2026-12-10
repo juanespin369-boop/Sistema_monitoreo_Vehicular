@@ -20,7 +20,7 @@ class Vehiculo{
 
 class Medicion{
     constructor(
-        id_usuario, 
+        id_medicion, 
         id_vehiculo,
         temperatura_motor, 
         presion_delantera_izquierda, 
