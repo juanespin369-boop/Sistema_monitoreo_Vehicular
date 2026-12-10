@@ -48,7 +48,7 @@ async function guardarMedicion(medicion) {
         fila_medicion.presion_trasera_derecha,
         fila_medicion.voltaje_bateria,
         fila_medicion.nivel_combustible,
-        fila_medicion.fila_medicion
+        fila_medicion.fecha_medicion
 
     )
 }
@@ -80,7 +80,7 @@ async function obtenerUltimaMedicion(id_vehiculo) {
         fila_medicion.presion_trasera_derecha,
         fila_medicion.voltaje_bateria,
         fila_medicion.nivel_combustible,
-        fila_medicion.fila_medicion
+        fila_medicion.fecha_medicion
 
     )
 }
@@ -106,7 +106,7 @@ async function obtenerHistorial(id_vehiculo, inicio, fin) {
         fila.presion_trasera_derecha,
         fila.voltaje_bateria,
         fila.nivel_combustible,
-        fila.fila_medicion
+        fila.fecha_medicion
     ));
 
 }

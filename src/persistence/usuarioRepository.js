@@ -1,4 +1,4 @@
-const { Vehiculo } = require("../domain/models");
+const {Usuario} = require("../domain/models")
 const pool = require("./database");
 
 async function buscarPorCorreo(correo) {
@@ -28,7 +28,7 @@ async function buscarPorId(id_usuario) {
         return null
     }
 
-    return new Vehiculo(
+    return new Usuario(
         usuario_fila.id_usuario,
         usuario_fila.nombre,
         usuario_fila.correo,

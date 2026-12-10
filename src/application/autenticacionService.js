@@ -1,46 +1,48 @@
-const bcrypt = require("bcrypt");
-const jwt = require("jsonwebtoken");
-const usuarioRepository = require("../persistence/usuarioRepository");
+const AutenticacionPort = require("../ports/in/autenticacionPort");
 
-async function iniciarSesion(correo, password) {
+class AutenticacionService extends AutenticacionPort {
 
-    const usuario = await usuarioRepository.buscarPorCorreo(correo);
+    constructor(usuarioRepository, passwordAdapter, tokenAdapter) {
+        super();
 
-    if (!usuario) {
-        return null;
+        this.usuarioRepository = usuarioRepository;
+        this.passwordAdapter = passwordAdapter;
+        this.tokenAdapter = tokenAdapter;
     }
 
-    const passwordValida = await bcrypt.compare(
-        password,
-        usuario.password_hash
-    );
+    async iniciarSesion(correo, password) {
 
-    if (!passwordValida) {
-        return null;
+        const usuario = await this.usuarioRepository.buscarPorCorreo(correo);
+
+        if (!usuario) {
+            return null;
+        }
+
+        const passwordValida = await this.passwordAdapter.comparar(
+            password,
+            usuario.password_hash
+        );
+
+        if (!passwordValida) {
+            return null;
+        }
+
+        const token = this.tokenAdapter.generar({
+            id_usuario: usuario.id_usuario,
+            rol: usuario.rol
+        });
+
+        return {
+            token,
+            usuario: {
+                id_usuario: usuario.id_usuario,
+                nombre: usuario.nombre,
+                correo: usuario.correo,
+                rol: usuario.rol
+            }
+        };
     }
 
-    const token = jwt.sign(
-        {
-            id_usuario: usuario.id_usuario,
-            rol: usuario.rol
-        },
-        process.env.JWT_SECRET,
-        {
-            expiresIn: "2h"
-        }
-    );
-
-    return {
-        token,
-        usuario: {
-            id_usuario: usuario.id_usuario,
-            nombre: usuario.nombre,
-            correo: usuario.correo,
-            rol: usuario.rol
-        }
-    };
 }
 
-module.exports = {
-    iniciarSesion
-};
+module.exports = AutenticacionService;
